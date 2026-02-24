@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>메모</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">메모</h1>
+      <p class="subtitle">간단히 적고, 나중에 찾아보세요</p>
+    </header>
+
+    <section class="input-section">
+      <form id="memo-form" class="memo-form">
+        <input
+          type="text"
+          id="memo-title"
+          class="input input-title"
+          placeholder="제목"
+          maxlength="80"
+          autocomplete="off"
+        />
+        <textarea
+          id="memo-content"
+          class="input input-content"
+          placeholder="내용을 입력하세요..."
+          rows="3"
+        ></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">저장</button>
+          <button type="button" id="btn-cancel" class="btn btn-ghost" hidden>취소</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="memos-section">
+      <div class="memos-header">
+        <span class="memos-count" id="memos-count">0개의 메모</span>
+        <div class="filter-tabs">
+          <button type="button" class="tab active" data-filter="all">전체</button>
+          <button type="button" class="tab" data-filter="pinned">고정</button>
+        </div>
+      </div>
+      <ul id="memo-list" class="memo-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">📝</div>
+        <p>아직 메모가 없어요</p>
+        <p class="empty-hint">위에서 제목과 내용을 입력하고 저장해 보세요.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
